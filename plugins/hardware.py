@@ -9,6 +9,8 @@ from PyQt6.QtCore import QObject, Qt
 from PyQt6.QtCore import QThread, pyqtSignal, pyqtSlot, QProcess
 # import subprocess
 import webbrowser
+import html
+import re
 
 import my_utils
 
@@ -346,7 +348,19 @@ class HardwareWindow(QWidget):
             str_error = f"<font color='red'><p>{s}:<br /><br /> {error}</p></font>"
             self.text_browser.setHtml(str_error)
         else:
-            self.text_browser.setHtml(self.gsi.get_system_info(''.join(self.inxi_result)))
+            info = ''.join(self.inxi_result)
+            main_window = self.window()
+            if getattr(main_window, '_expert_mode', False):
+                serials = getattr(main_window, '_hardware_serials', {})
+                lines = info.splitlines(keepends=True)
+                for i, line in enumerate(lines):
+                    if 'serial: <' not in line:
+                        continue
+                    serial = serials.get('system') if 'System:' in line else serials.get('board') if 'Mobo:' in line else None
+                    if serial:
+                        lines[i] = re.sub(r'(?<=serial: )<[^>]*>', html.escape(serial), line, count=1)
+                info = ''.join(lines)
+            self.text_browser.setHtml(self.gsi.get_system_info(info))
 
 
     def get_system_info(self) -> str:

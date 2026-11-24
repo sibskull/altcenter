@@ -176,6 +176,7 @@ class MainWindow(QWidget, Ui_MainWindow):
         self.block_close = False
 
         self._expert_mode = False
+        self._hardware_serials = {}
         self._plugs = []
 
         self.expertModeTimer = QTimer(self)
@@ -300,12 +301,22 @@ class MainWindow(QWidget, Ui_MainWindow):
             "cat /etc/pam.d/system-auth > /tmp/altcenter_pam_system_auth 2>/dev/null || : && "
             "chmod 644 /tmp/altcenter_pam_system_auth 2>/dev/null || : && "
 
+            "printf 'ALTCENTER_SYSTEM_SERIAL=%s\\n' \"$(dmidecode -s system-serial-number 2>/dev/null | head -n 1)\" && "
+            "printf 'ALTCENTER_BOARD_SERIAL=%s\\n' \"$(dmidecode -s baseboard-serial-number 2>/dev/null | head -n 1)\" && "
+
             "/usr/bin/python3 " + shlex.quote(fstec_script)
         )
 
         proc.finished.connect(_done)
         proc.start('pkexec', ['/bin/sh', '-c', cmd])
         loop.exec()
+        self._hardware_serials = {}
+        if ok['v']:
+            for line in proc.readAllStandardOutput().data().decode('utf-8', errors='replace').splitlines():
+                if line.startswith('ALTCENTER_SYSTEM_SERIAL='):
+                    self._hardware_serials['system'] = line.partition('=')[2].strip()
+                elif line.startswith('ALTCENTER_BOARD_SERIAL='):
+                    self._hardware_serials['board'] = line.partition('=')[2].strip()
         proc.deleteLater()
         return ok['v']
 
@@ -428,6 +439,7 @@ class MainWindow(QWidget, Ui_MainWindow):
         self.expertModeButton.blockSignals(False)
 
         self._expert_mode = False
+        self._hardware_serials = {}
         self.expertModeTimer.stop()
         self._rebuild_plugins(keep_current=True)
 
@@ -449,6 +461,7 @@ class MainWindow(QWidget, Ui_MainWindow):
             self.expertModeButton.blockSignals(False)
         else:
             self._expert_mode = False
+            self._hardware_serials = {}
             self.expertModeTimer.stop()
             self.expertModeButton.setMinimumWidth(self._expert_button_min_width)
 
