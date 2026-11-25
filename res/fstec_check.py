@@ -18,7 +18,7 @@ sysctl_dict = {
     "kernel.randomize_va_space": ("2", "kernel:CONFIG_COMPAT_BRK=n"),
     "kernel.yama.ptrace_scope": ("3", None),
     "kernel.kexec_load_disabled": ("1", None),
-    "kernel.unprivileged_bpf_disabled": ("2", None),
+    "kernel.unprivileged_bpf_disabled": ("1", None),
     "kernel.perf_event_paranoid": ("3", None),
     "vm.unprivileged_userfaultfd": ("0", None),
     "vm.mmap_min_addr": ("4096", "boot:CONFIG_DEFAULT_MMAP_MIN_ADDR=4096"),
