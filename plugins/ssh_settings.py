@@ -540,7 +540,7 @@ class SSHSettingsWidget(QWidget):
             if not value:
                 return None
 
-            return value
+            return " ".join(value.split())
 
         return None
 
@@ -703,11 +703,15 @@ class SSHSettingsWidget(QWidget):
             self.lbl_status.setText(self.tr("Invalid SSH users list. Use spaces only"))
             return
 
+        allow_users = " ".join(allow_users.split())
+
         allow_groups = self.allow_groups_edit.text().strip()
 
         if allow_groups and not self.isValidSshListValue(allow_groups):
             self.lbl_status.setText(self.tr("Invalid SSH groups list. Use spaces only"))
             return
+
+        allow_groups = " ".join(allow_groups.split())
 
         port = self.port_edit.text().strip()
 
