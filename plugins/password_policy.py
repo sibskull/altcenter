@@ -270,9 +270,11 @@ class PasswordWidget(QWidget):
 
             snapshot = None
             if path == PAM_PASSWD:
-                snapshot = Path("/tmp/altcenter_pam_passwd")
+                snapshot = Path("/run/altcenter/pam_passwd")
             elif path == PAM_SYSTEM_AUTH:
                 snapshot = Path("/tmp/altcenter_pam_system_auth")
+            elif path == PASSWDQC_CONF:
+                snapshot = Path("/run/altcenter/passwdqc.conf")
 
             if snapshot is not None and (snapshot.exists() or snapshot.is_symlink()):
                 if not self._protected_file(snapshot):
@@ -1271,6 +1273,11 @@ class PasswordWidget(QWidget):
             "test \"$(sha256sum \"$file\" | cut -d ' ' -f 1)\" = \"$result\"\n"
             "set -- \"$dir/$(basename \"$file\")\".altcenter-*.bak\n"
             "while [ \"$#\" -gt 5 ]; do rm -f -- \"$1\"; shift; done\n"
+            "if [ \"$file\" = /etc/passwdqc.conf ]; then\n"
+            "    tmp=$(mktemp /run/altcenter/.passwdqc.XXXXXXXX)\n"
+            "    install -m 644 \"$file\" \"$tmp\"\n"
+            "    mv -fT \"$tmp\" /run/altcenter/passwdqc.conf\n"
+            "fi\n"
             "echo \"Backup: $backup (up to 5 dated copies per file in $dir)\"\n"
         )
 
