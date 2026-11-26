@@ -295,11 +295,17 @@ class MainWindow(QWidget, Ui_MainWindow):
             "(sysctl -a 2>/dev/null | grep '^kernel\\.altha\\.' > /tmp/altcenter_altha_sysctl || :) && "
             "chmod 644 /tmp/altcenter_altha_sysctl && "
 
-            "cat /etc/pam.d/passwd > /tmp/altcenter_pam_passwd 2>/dev/null || : && "
-            "chmod 644 /tmp/altcenter_pam_passwd 2>/dev/null || : && "
+            "install -d -m 755 /run/altcenter && "
+            "snapshot=$(mktemp /run/altcenter/.pam_passwd.XXXXXXXX) && "
+            "install -m 644 /etc/pam.d/passwd \"$snapshot\" && mv -fT \"$snapshot\" /run/altcenter/pam_passwd && "
 
             "cat /etc/pam.d/system-auth > /tmp/altcenter_pam_system_auth 2>/dev/null || : && "
             "chmod 644 /tmp/altcenter_pam_system_auth 2>/dev/null || : && "
+
+            "if [ -f /etc/passwdqc.conf ]; then "
+            "snapshot=$(mktemp /run/altcenter/.passwdqc.XXXXXXXX) && "
+            "install -m 644 /etc/passwdqc.conf \"$snapshot\" && mv -fT \"$snapshot\" /run/altcenter/passwdqc.conf; "
+            "else rm -f /run/altcenter/passwdqc.conf; fi && "
 
             "printf 'ALTCENTER_SYSTEM_SERIAL=%s\\n' \"$(dmidecode -s system-serial-number 2>/dev/null | head -n 1)\" && "
             "printf 'ALTCENTER_BOARD_SERIAL=%s\\n' \"$(dmidecode -s baseboard-serial-number 2>/dev/null | head -n 1)\" && "

@@ -122,7 +122,7 @@ class ChangePassword(QWidget):
 
     def _passwdqc_enforce_mode(self):
         try:
-            passwd = Path("/etc/pam.d/passwd").read_text(encoding="utf-8")
+            passwd = Path("/run/altcenter/pam_passwd").read_text(encoding="utf-8")
             system = Path("/etc/pam.d/system-auth").read_text(encoding="utf-8")
             local = Path("/etc/pam.d/system-auth-local-only").read_text(encoding="utf-8")
         except (OSError, UnicodeError):
@@ -150,7 +150,7 @@ class ChangePassword(QWidget):
 
     def _read_passwdqc_config(self):
         try:
-            text = Path("/etc/passwdqc.conf").read_text(encoding="utf-8")
+            text = Path("/run/altcenter/passwdqc.conf").read_text(encoding="utf-8")
             options = dict(re.findall(r"^\s*(min|max)\s*=\s*([^\s#]+)", text, re.MULTILINE))
             values = options["min"].split(",")
             if len(values) != 5:
@@ -173,7 +173,7 @@ class ChangePassword(QWidget):
             return False
         try:
             result = subprocess.run(
-                [executable, "config=/etc/passwdqc.conf"],
+                [executable, "config=/run/altcenter/passwdqc.conf"],
                 input=f"{password}\n\n{user}\n".encode("utf-8"),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
@@ -195,7 +195,7 @@ class ChangePassword(QWidget):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", service):
             raise RuntimeError(self.tr("Unable to verify the password against the active password policy."))
 
-        path = Path("/etc/pam.d") / service
+        path = Path("/run/altcenter/pam_passwd") if service == "passwd" else Path("/etc/pam.d") / service
         try:
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeError):
