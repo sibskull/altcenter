@@ -957,7 +957,7 @@ class PasswordWidget(QWidget):
     def _validate(self, state):
         if self._module_kind == "passwdqc":
             if not self._valid_passwdqc_min(state.get("passwdqc_min", ())):
-                return False, self.tr("N0-N4 thresholds must be between 6 and 72 characters and must not increase from N0 to N4.")
+                return False, self.tr("N0-N4 thresholds must be between 4 and 72 characters and must not increase from N0 to N4.") 
             if not 8 <= state.get("passwdqc_max", 0) <= 1024:
                 return False, self.tr("Maximum password length must be between 8 and 1024.")
             if any(value is not None and value > state["passwdqc_max"] for value in state["passwdqc_min"]):
