@@ -563,512 +563,512 @@
 <context>
     <name>GetSystemInfo</name>
     <message>
-        <location filename="plugins/hardware.py" line="61"/>
+        <location filename="plugins/hardware.py" line="63"/>
         <source>&lt;b&gt;System Temperatures:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Температура системы:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="63"/>
+        <location filename="plugins/hardware.py" line="65"/>
         <source>N/A</source>
         <translation>нет данных</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="210"/>
+        <location filename="plugins/hardware.py" line="212"/>
         <source>GiB</source>
         <translation>ГБ</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="211"/>
+        <location filename="plugins/hardware.py" line="213"/>
         <source>MiB</source>
         <translation>МБ</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="212"/>
+        <location filename="plugins/hardware.py" line="214"/>
         <source>MHz</source>
         <translation>МГц</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="213"/>
+        <location filename="plugins/hardware.py" line="215"/>
         <source>Wh</source>
         <translation>Вт⋅ч</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="66"/>
+        <location filename="plugins/hardware.py" line="68"/>
         <source>&lt;b&gt;System:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Система:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="67"/>
+        <location filename="plugins/hardware.py" line="69"/>
         <source>&lt;b&gt;Kernel:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ядро:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="68"/>
+        <location filename="plugins/hardware.py" line="70"/>
         <source>&lt;b&gt;Desktop:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Рабочий стол:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="69"/>
+        <location filename="plugins/hardware.py" line="71"/>
         <source>&lt;b&gt;CPU:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Процессор:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="70"/>
+        <location filename="plugins/hardware.py" line="72"/>
         <source>&lt;b&gt;GPU:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Видеокарта:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="71"/>
+        <location filename="plugins/hardware.py" line="73"/>
         <source>&lt;b&gt;Memory:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Оперативная память:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="72"/>
+        <location filename="plugins/hardware.py" line="74"/>
         <source>&lt;b&gt;Drives:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Накопители:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="73"/>
+        <location filename="plugins/hardware.py" line="75"/>
         <source>&lt;b&gt;Network:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Сеть:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="74"/>
+        <location filename="plugins/hardware.py" line="76"/>
         <source>&lt;b&gt;Info:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Информация:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="75"/>
+        <location filename="plugins/hardware.py" line="77"/>
         <source>&lt;b&gt;Machine:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Компьютер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="76"/>
+        <location filename="plugins/hardware.py" line="78"/>
         <source>&lt;b&gt;Battery:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Батарея:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="77"/>
+        <location filename="plugins/hardware.py" line="79"/>
         <source>&lt;b&gt;Processes:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Процессы:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="78"/>
+        <location filename="plugins/hardware.py" line="80"/>
         <source>&lt;b&gt;Audio:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Аудио:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="79"/>
+        <location filename="plugins/hardware.py" line="81"/>
         <source>&lt;b&gt;Sensors:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Датчики:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="80"/>
+        <location filename="plugins/hardware.py" line="82"/>
         <source>&lt;b&gt;Graphics:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Графика:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="81"/>
+        <location filename="plugins/hardware.py" line="83"/>
         <source>&lt;b&gt;Display:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Дисплей:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="82"/>
+        <location filename="plugins/hardware.py" line="84"/>
         <source>&lt;b&gt;Bluetooth:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Bluetooth:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="100"/>
+        <location filename="plugins/hardware.py" line="102"/>
         <source>&lt;b&gt;Type:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Тип:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="102"/>
+        <location filename="plugins/hardware.py" line="104"/>
         <source>&lt;b&gt;Used:&lt;/b&gt;</source>
         <translation>&lt;b&gt;использовано:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="104"/>
+        <location filename="plugins/hardware.py" line="106"/>
         <source>&lt;b&gt;Version:&lt;/b&gt;</source>
         <translation>&lt;b&gt;версия:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="105"/>
+        <location filename="plugins/hardware.py" line="107"/>
         <source>&lt;b&gt;Model:&lt;/b&gt;</source>
         <translation>&lt;b&gt;модель:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="106"/>
+        <location filename="plugins/hardware.py" line="108"/>
         <source>&lt;b&gt;Device:&lt;/b&gt;</source>
         <translation>&lt;b&gt;устройство:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="107"/>
+        <location filename="plugins/hardware.py" line="109"/>
         <source>&lt;b&gt;Vendor:&lt;/b&gt;</source>
         <translation>&lt;b&gt;производитель:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="108"/>
+        <location filename="plugins/hardware.py" line="110"/>
         <source>&lt;b&gt;Partition:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Разделы:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="97"/>
+        <location filename="plugins/hardware.py" line="99"/>
         <source>&lt;b&gt;Swap File:&lt;/b&gt;</source>
         <translation>&lt;b&gt;файл подкачки:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="109"/>
+        <location filename="plugins/hardware.py" line="111"/>
         <source>&lt;b&gt;Swap:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Файл подкачки:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="112"/>
+        <location filename="plugins/hardware.py" line="114"/>
         <source>Hardware</source>
         <translation>Оборудование</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="244"/>
+        <location filename="plugins/hardware.py" line="246"/>
         <source>Hardware Information</source>
         <translation>Информация об оборудовании</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="114"/>
+        <location filename="plugins/hardware.py" line="116"/>
         <source>System</source>
         <translation>Система</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="115"/>
+        <location filename="plugins/hardware.py" line="117"/>
         <source>Kernel</source>
         <translation>Ядро</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="116"/>
+        <location filename="plugins/hardware.py" line="118"/>
         <source>Desktop</source>
         <translation>Рабочий стол</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="117"/>
+        <location filename="plugins/hardware.py" line="119"/>
         <source>Laptop</source>
         <translation>Ноутбук</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="118"/>
+        <location filename="plugins/hardware.py" line="120"/>
         <source>Type</source>
         <translation>тип</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="119"/>
+        <location filename="plugins/hardware.py" line="121"/>
         <source>Model</source>
         <translation>модель</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="121"/>
+        <location filename="plugins/hardware.py" line="123"/>
         <source>&lt;b&gt;product:&lt;/b&gt;</source>
         <translation>&lt;b&gt;продукт&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="122"/>
+        <location filename="plugins/hardware.py" line="124"/>
         <source>&lt;b&gt;charge:&lt;/b&gt;</source>
         <translation>&lt;b&gt;заряд:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="123"/>
+        <location filename="plugins/hardware.py" line="125"/>
         <source>&lt;b&gt;condition:&lt;/b&gt;</source>
         <translation>&lt;b&gt;состояние:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="124"/>
+        <location filename="plugins/hardware.py" line="126"/>
         <source>&lt;b&gt;Core:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ядро:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="125"/>
+        <location filename="plugins/hardware.py" line="127"/>
         <source>&lt;b&gt;Cores:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Ядра:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="126"/>
+        <location filename="plugins/hardware.py" line="128"/>
         <source>Cache</source>
         <translation>кэш</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="215"/>
+        <location filename="plugins/hardware.py" line="217"/>
         <source>Min</source>
         <translation>мин</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="216"/>
+        <location filename="plugins/hardware.py" line="218"/>
         <source>Max</source>
         <translation>макс</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="128"/>
+        <location filename="plugins/hardware.py" line="130"/>
         <source>&lt;b&gt;server:&lt;/b&gt;</source>
         <translation>&lt;b&gt;сервер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="130"/>
+        <location filename="plugins/hardware.py" line="132"/>
         <source>&lt;b&gt;Unloaded&lt;/b&gt;</source>
         <translation>&lt;b&gt;выгружено&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="131"/>
+        <location filename="plugins/hardware.py" line="133"/>
         <source>&lt;b&gt;resolution:&lt;/b&gt;</source>
         <translation>&lt;b&gt;разрешение:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="136"/>
+        <location filename="plugins/hardware.py" line="138"/>
         <source>&lt;b&gt;status:&lt;/b&gt;</source>
         <translation>&lt;b&gt;статус:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="137"/>
+        <location filename="plugins/hardware.py" line="139"/>
         <source>Active</source>
         <translation>активен</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="138"/>
+        <location filename="plugins/hardware.py" line="140"/>
         <source>With</source>
         <translation>c</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="139"/>
+        <location filename="plugins/hardware.py" line="141"/>
         <source>Compositor</source>
         <translation>композитор</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="140"/>
+        <location filename="plugins/hardware.py" line="142"/>
         <source>&lt;b&gt;Architecture:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Архитектура:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="248"/>
+        <location filename="plugins/hardware.py" line="250"/>
         <source>Error getting system information</source>
         <translation>Ошибка получения информации о системе</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="141"/>
+        <location filename="plugins/hardware.py" line="143"/>
         <source>&lt;b&gt;Bits:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Разрядность(бит):&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="175"/>
+        <location filename="plugins/hardware.py" line="177"/>
         <source> &lt;b&gt;v:&lt;/b&gt;</source>
         <translation> &lt;b&gt;версия:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="177"/>
+        <location filename="plugins/hardware.py" line="179"/>
         <source>&lt;b&gt;Distro:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Дистрибутив:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="178"/>
+        <location filename="plugins/hardware.py" line="180"/>
         <source>&lt;b&gt;Alert:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Внимание:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="179"/>
+        <location filename="plugins/hardware.py" line="181"/>
         <source>&lt;b&gt;Mobo:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Матплата:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="180"/>
+        <location filename="plugins/hardware.py" line="182"/>
         <source>&lt;b&gt;date:&lt;/b&gt;</source>
         <translation>&lt;b&gt;дата:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="183"/>
+        <location filename="plugins/hardware.py" line="185"/>
         <source>&lt;b&gt;Speed (MHz):&lt;/b&gt;</source>
         <translation>&lt;b&gt;Частота (МГц):&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="184"/>
+        <location filename="plugins/hardware.py" line="186"/>
         <source>&lt;b&gt;min/max:&lt;/b&gt;</source>
         <translation>&lt;b&gt;мин/макс:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="127"/>
+        <location filename="plugins/hardware.py" line="129"/>
         <source>&lt;b&gt;Average:&lt;/b&gt;</source>
         <translation>&lt;b&gt;средняя:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="129"/>
+        <location filename="plugins/hardware.py" line="131"/>
         <source>&lt;b&gt; Loaded:&lt;/b&gt;</source>
         <translation>&lt;b&gt; загружено:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="186"/>
+        <location filename="plugins/hardware.py" line="188"/>
         <source>&lt;b&gt;total:&lt;/b&gt;</source>
         <translation>&lt;b&gt;всего:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="189"/>
+        <location filename="plugins/hardware.py" line="191"/>
         <source>&lt;b&gt;available:&lt;/b&gt;</source>
         <translation>&lt;b&gt;доступно:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="190"/>
+        <location filename="plugins/hardware.py" line="192"/>
         <source>&lt;b&gt;fs:&lt;/b&gt;</source>
         <translation>&lt;b&gt;фс:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="191"/>
+        <location filename="plugins/hardware.py" line="193"/>
         <source>&lt;b&gt;dev:&lt;/b&gt;</source>
         <translation>&lt;b&gt;устр.:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="192"/>
+        <location filename="plugins/hardware.py" line="194"/>
         <source>&lt;b&gt;Uptime:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Время работы без перезагрузки:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="193"/>
+        <location filename="plugins/hardware.py" line="195"/>
         <source>&lt;b&gt;Client:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Клиент:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="209"/>
+        <location filename="plugins/hardware.py" line="211"/>
         <source>KiB</source>
         <translation>кб</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="220"/>
+        <location filename="plugins/hardware.py" line="222"/>
         <source>No swap data was found</source>
         <translation>Файл подкачки не найден</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="185"/>
+        <location filename="plugins/hardware.py" line="187"/>
         <source>&lt;b&gt;Local Storage:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Локальное хранилище:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="217"/>
+        <location filename="plugins/hardware.py" line="219"/>
         <source> up </source>
         <translation> вкл </translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="85"/>
+        <location filename="plugins/hardware.py" line="87"/>
         <source>&lt;b&gt;speed:&lt;/b&gt;</source>
         <translation>&lt;b&gt;скорость:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="135"/>
+        <location filename="plugins/hardware.py" line="137"/>
         <source>&lt;b&gt;state:&lt;/b&gt;</source>
         <translation>&lt;b&gt;состояние:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="90"/>
+        <location filename="plugins/hardware.py" line="92"/>
         <source>&lt;b&gt;driver:&lt;/b&gt;</source>
         <translation>&lt;b&gt;драйвер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="91"/>
+        <location filename="plugins/hardware.py" line="93"/>
         <source>&lt;b&gt;drivers:&lt;/b&gt;</source>
         <translation>&lt;b&gt;драйверы:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="132"/>
+        <location filename="plugins/hardware.py" line="134"/>
         <source>&lt;b&gt;platforms:&lt;/b&gt;</source>
         <translation>&lt;b&gt;платформы:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="176"/>
+        <location filename="plugins/hardware.py" line="178"/>
         <source>&lt;b&gt;compat-v:&lt;/b&gt;</source>
         <translation>&lt;b&gt;совместимая версия:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="134"/>
+        <location filename="plugins/hardware.py" line="136"/>
         <source>&lt;b&gt;surfaces:&lt;/b&gt;</source>
         <translation>&lt;b&gt;поверхности:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="133"/>
+        <location filename="plugins/hardware.py" line="135"/>
         <source>&lt;b&gt;renderer:&lt;/b&gt;</source>
         <translation>&lt;b&gt;рендерер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="142"/>
+        <location filename="plugins/hardware.py" line="144"/>
         <source>&lt;b&gt;Report:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Отчёт:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="143"/>
+        <location filename="plugins/hardware.py" line="145"/>
         <source>&lt;b&gt;address:&lt;/b&gt;</source>
         <translation>&lt;b&gt;mac-адрес:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="144"/>
+        <location filename="plugins/hardware.py" line="146"/>
         <source>&lt;b&gt;bt-v:&lt;/b&gt;</source>
         <translation>&lt;b&gt;версия:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="62"/>
+        <location filename="plugins/hardware.py" line="64"/>
         <source>&lt;b&gt;Fan Speeds (rpm):&lt;/b&gt;</source>
         <translation>&lt;b&gt;Скорость вращения вентиляторов (обор/мин):&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="187"/>
+        <location filename="plugins/hardware.py" line="189"/>
         <source>&lt;b&gt;note:&lt;/b&gt;</source>
         <translation>&lt;b&gt;примечание:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="188"/>
+        <location filename="plugins/hardware.py" line="190"/>
         <source> est.</source>
         <translation> примерное количество</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="86"/>
+        <location filename="plugins/hardware.py" line="88"/>
         <source>&lt;b&gt;type:&lt;/b&gt;</source>
         <translation>&lt;b&gt;тип:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="87"/>
+        <location filename="plugins/hardware.py" line="89"/>
         <source>&lt;b&gt;size:&lt;/b&gt;</source>
         <translation>&lt;b&gt;размер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="89"/>
+        <location filename="plugins/hardware.py" line="91"/>
         <source>&lt;b&gt;serial:&lt;/b&gt;</source>
         <translation>&lt;b&gt;серийный номер:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="92"/>
+        <location filename="plugins/hardware.py" line="94"/>
         <source>&lt;b&gt;version:&lt;/b&gt;</source>
         <translation>&lt;b&gt;версия:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="93"/>
+        <location filename="plugins/hardware.py" line="95"/>
         <source>&lt;b&gt;model:&lt;/b&gt;</source>
         <translation>&lt;b&gt;модель:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="94"/>
+        <location filename="plugins/hardware.py" line="96"/>
         <source>&lt;b&gt;device:&lt;/b&gt;</source>
         <translation>&lt;b&gt;устройство:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="95"/>
+        <location filename="plugins/hardware.py" line="97"/>
         <source>&lt;b&gt;vendor:&lt;/b&gt;</source>
         <translation>&lt;b&gt;производитель:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="218"/>
+        <location filename="plugins/hardware.py" line="220"/>
         <source> down </source>
         <translation> выкл </translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="145"/>
+        <location filename="plugins/hardware.py" line="147"/>
         <source>&lt;b&gt;cpu:&lt;/b&gt;</source>
         <translation>&lt;b&gt;процессор:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="146"/>
+        <location filename="plugins/hardware.py" line="148"/>
         <source>&lt;b&gt;mobo:&lt;/b&gt;</source>
         <translation>&lt;b&gt;материнка:&lt;/b&gt;</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="194"/>
+        <location filename="plugins/hardware.py" line="196"/>
         <source>&lt;b&gt;Tools:&lt;/b&gt;</source>
         <translation>&lt;b&gt;Команды:&lt;/b&gt;</translation>
     </message>
@@ -1076,17 +1076,17 @@
 <context>
     <name>HardwareWindow</name>
     <message>
-        <location filename="plugins/hardware.py" line="284"/>
+        <location filename="plugins/hardware.py" line="286"/>
         <source>Upload Hardware Probe</source>
         <translation>Проба оборудования</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="408"/>
+        <location filename="plugins/hardware.py" line="422"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="408"/>
+        <location filename="plugins/hardware.py" line="422"/>
         <source>Failed to get probe link
 Please try again later</source>
         <translation>Ошибка получения ссылки\nПожалуйста попробуйте позже ещё раз</translation>
@@ -1097,12 +1097,12 @@ Please try again later</source>
         <translation type="obsolete">Неизвестная ошибка</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="343"/>
+        <location filename="plugins/hardware.py" line="345"/>
         <source>Error getting system information</source>
         <translation>Ошибка получения информации о системе</translation>
     </message>
     <message>
-        <location filename="plugins/hardware.py" line="373"/>
+        <location filename="plugins/hardware.py" line="387"/>
         <source>Starting hw-probe...</source>
         <translation>Запуск hw-probe...</translation>
     </message>
@@ -1588,7 +1588,7 @@ Please try again later</source>
         <translation type="obsolete">Версия:</translation>
     </message>
     <message>
-        <location filename="mainwindow.py" line="193"/>
+        <location filename="mainwindow.py" line="194"/>
         <source>Expert mode</source>
         <translation>Режим эксперта</translation>
     </message>
@@ -1596,7 +1596,7 @@ Please try again later</source>
 <context>
     <name>PasswordPlugin</name>
     <message>
-        <location filename="plugins/password_policy.py" line="1532"/>
+        <location filename="plugins/password_policy.py" line="1539"/>
         <source>Password parameters</source>
         <translation>Параметры паролей</translation>
     </message>
@@ -1609,7 +1609,7 @@ Please try again later</source>
         <translation type="obsolete">Установить/включить pam_pwquality</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="872"/>
+        <location filename="plugins/password_policy.py" line="874"/>
         <source>Active group: Not selected</source>
         <translation>Активная группа: не выбрана</translation>
     </message>
@@ -1679,7 +1679,7 @@ Please try again later</source>
         <translation>Запретить повторное использование последних N паролей</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1379"/>
+        <location filename="plugins/password_policy.py" line="1386"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
@@ -1689,37 +1689,37 @@ Please try again later</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="877"/>
+        <location filename="plugins/password_policy.py" line="879"/>
         <source>All groups</source>
         <translation>Все группы</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="704"/>
+        <location filename="plugins/password_policy.py" line="706"/>
         <source>The existing PAM configuration is not supported for safe modification.</source>
         <translation>Текущая конфигурация PAM не поддерживает безопасное изменение.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="717"/>
+        <location filename="plugins/password_policy.py" line="719"/>
         <source>The passwdqc configuration has an unsupported format.</source>
         <translation>Конфигурация passwdqc имеет неподдерживаемый формат.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="719"/>
+        <location filename="plugins/password_policy.py" line="721"/>
         <source>The active PAM password configuration was not recognized. No system files will be changed.</source>
         <translation>Не удалось распознать действующую конфигурацию паролей PAM. Системные файлы не будут изменены.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="725"/>
+        <location filename="plugins/password_policy.py" line="727"/>
         <source>Active PAM files could not be safely verified.</source>
         <translation>Не удалось безопасно проверить действующие файлы PAM.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="877"/>
+        <location filename="plugins/password_policy.py" line="879"/>
         <source>Active group: </source>
         <translation>Активная группа: </translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="918"/>
+        <location filename="plugins/password_policy.py" line="920"/>
         <source>Active module: pam_pwquality (ALT Protection profile)</source>
         <translation>Активный модуль: pam_pwquality (профиль ALT Protection)</translation>
     </message>
@@ -1729,117 +1729,117 @@ Please try again later</source>
         <translation type="obsolete">Активный модуль: pam_passwdqc (только минимальная длина)</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="922"/>
+        <location filename="plugins/password_policy.py" line="924"/>
         <source>Active module: unknown</source>
         <translation>Активный модуль: неизвестен</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="927"/>
+        <location filename="plugins/password_policy.py" line="929"/>
         <source>Separate group policies require an active pam_pwquality profile.</source>
         <translation>Для настройки отдельных групп требуется активный профиль pam_pwquality.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="929"/>
+        <location filename="plugins/password_policy.py" line="931"/>
         <source>pam_passwdqc currently uses enforce=none. Password strength may not be enforced.</source>
         <translation>Сейчас pam_passwdqc использует enforce=none. Требования к сложности пароля могут не применяться.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="931"/>
+        <location filename="plugins/password_policy.py" line="933"/>
         <source>When users belong to several groups, the first matching group in alphabetical order takes precedence.</source>
         <translation>Если пользователь состоит в нескольких группах, действует политика первой подходящей группы в алфавитном порядке.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="973"/>
+        <location filename="plugins/password_policy.py" line="975"/>
         <source>Invalid minimum password length.</source>
         <translation>Некорректная минимальная длина пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="976"/>
+        <location filename="plugins/password_policy.py" line="978"/>
         <source>Minimum changed characters exceeds minimum length.</source>
         <translation>Минимальное количество изменённых символов превышает минимальную длину пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="978"/>
+        <location filename="plugins/password_policy.py" line="980"/>
         <source>Sum of required character classes exceeds minimum length.</source>
         <translation>Сумма обязательных символов разных категорий превышает минимальную длину пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1373"/>
+        <location filename="plugins/password_policy.py" line="1380"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1288"/>
+        <location filename="plugins/password_policy.py" line="1295"/>
         <source>Could not verify system groups.</source>
         <translation>Не удалось проверить системные группы.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1294"/>
+        <location filename="plugins/password_policy.py" line="1301"/>
         <source>Invalid group name or missing system group.</source>
         <translation>Некорректное имя группы или группа отсутствует в системе.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1298"/>
+        <location filename="plugins/password_policy.py" line="1305"/>
         <source>Too many group policies.</source>
         <translation>Слишком много групповых политик.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1301"/>
+        <location filename="plugins/password_policy.py" line="1308"/>
         <source>Required PAM module pam_succeed_if.so is missing.</source>
         <translation>Отсутствует необходимый модуль PAM pam_succeed_if.so.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1314"/>
+        <location filename="plugins/password_policy.py" line="1321"/>
         <source>Parameter validation</source>
         <translation>Проверка параметров</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1373"/>
+        <location filename="plugins/password_policy.py" line="1380"/>
         <source>Failed to prepare safe changes.</source>
         <translation>Не удалось подготовить безопасные изменения.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1353"/>
+        <location filename="plugins/password_policy.py" line="1360"/>
         <source>The prepared PAM profile did not pass validation.</source>
         <translation>Подготовленный профиль PAM не прошёл проверку.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1357"/>
+        <location filename="plugins/password_policy.py" line="1364"/>
         <source>The prepared PAM profile did not match the requested settings.</source>
         <translation>Подготовленный профиль PAM не соответствует заданным настройкам.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1360"/>
+        <location filename="plugins/password_policy.py" line="1367"/>
         <source>Group routing validation failed.</source>
         <translation>Не удалось проверить применение политик по группам.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1376"/>
+        <location filename="plugins/password_policy.py" line="1383"/>
         <source>Apply password policy changes? A backup of the configuration will be created.</source>
         <translation>Применить изменения парольной политики? Будет создана резервная копия конфигурации.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1378"/>
+        <location filename="plugins/password_policy.py" line="1385"/>
         <source>For users in several groups, the first matching group in alphabetical order takes precedence.</source>
         <translation>Для пользователей, состоящих в нескольких группах, приоритет имеет первая подходящая группа в алфавитном порядке.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1387"/>
+        <location filename="plugins/password_policy.py" line="1394"/>
         <source>Applying settings...</source>
         <translation>Применение настроек...</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1450"/>
+        <location filename="plugins/password_policy.py" line="1457"/>
         <source>Failed to start the privileged process.</source>
         <translation>Не удалось запустить процесс с повышенными привилегиями.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1498"/>
+        <location filename="plugins/password_policy.py" line="1505"/>
         <source>Settings applied.</source>
         <translation>Настройки применены.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1501"/>
+        <location filename="plugins/password_policy.py" line="1508"/>
         <source>Failed to apply settings. No changes were confirmed.</source>
         <translation>Не удалось применить настройки. Успешное изменение конфигурации не подтверждено.</translation>
     </message>
@@ -1849,22 +1849,22 @@ Please try again later</source>
         <translation type="obsolete">pam_pwquality</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1459"/>
+        <location filename="plugins/password_policy.py" line="1466"/>
         <source>Active PAM chain changed externally</source>
         <translation>Цепочка PAM была изменена извне</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1461"/>
+        <location filename="plugins/password_policy.py" line="1468"/>
         <source>Configuration changed externally</source>
         <translation>Конфигурация была изменена извне</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1463"/>
+        <location filename="plugins/password_policy.py" line="1470"/>
         <source>Rollback failed. Backup: {backup}</source>
         <translation>Не удалось откатить изменения. Резервная копия: {backup}</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1484"/>
+        <location filename="plugins/password_policy.py" line="1491"/>
         <source>Backup: {backup} (up to 5 dated copies per file in {directory})</source>
         <translation>Резервная копия: {backup} (до 5 копий с датой для каждого файла в {directory})</translation>
     </message>
@@ -1904,22 +1904,22 @@ Please try again later</source>
         <translation>Режим применения политики</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="920"/>
+        <location filename="plugins/password_policy.py" line="922"/>
         <source>Active module: pam_passwdqc</source>
         <translation>Активный модуль: pam_passwdqc</translation>
     </message>
     <message>
         <location filename="plugins/password_policy.py" line="958"/>
         <source>N0-N4 thresholds must be between 6 and 72 characters and must not increase from N0 to N4.</source>
-        <translation>Пороговые значения N0–N4 должны составлять от 6 до 72 символов и не должны возрастать от N0 к N4.</translation>
+        <translation type="obsolete">Пороговые значения N0–N4 должны составлять от 6 до 72 символов и не должны возрастать от N0 к N4.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="960"/>
+        <location filename="plugins/password_policy.py" line="962"/>
         <source>Maximum password length must be between 8 and 1024.</source>
         <translation>Максимальная длина пароля должна быть от 8 до 1024 символов.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="970"/>
+        <location filename="plugins/password_policy.py" line="972"/>
         <source>Invalid password enforcement mode.</source>
         <translation>Недопустимый режим применения политики паролей.</translation>
     </message>
@@ -1974,17 +1974,17 @@ Please try again later</source>
         <translation>Количество попыток ввода пароля</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="964"/>
+        <location filename="plugins/password_policy.py" line="966"/>
         <source>Passphrase word count must be between 0 and 1024.</source>
         <translation>Количество слов в парольной фразе должно быть от 0 до 1024.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="966"/>
+        <location filename="plugins/password_policy.py" line="968"/>
         <source>Personal information match threshold must be between 0 and 1024 characters.</source>
         <translation>Порог совпадения с данными учётной записи должен быть от 0 до 1024 символов.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="968"/>
+        <location filename="plugins/password_policy.py" line="970"/>
         <source>Password input attempts must be between 1 and 10.</source>
         <translation>Количество попыток ввода пароля должно быть от 1 до 10.</translation>
     </message>
@@ -1994,9 +1994,14 @@ Please try again later</source>
         <translation>Порог совпадения с данными учётной записи</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="962"/>
+        <location filename="plugins/password_policy.py" line="964"/>
         <source>Maximum password length cannot be less than the N0-N4 thresholds.</source>
         <translation>Максимальная длина пароля не может быть меньше пороговых значений N0–N4.</translation>
+    </message>
+    <message>
+        <location filename="plugins/password_policy.py" line="960"/>
+        <source>N0-N4 thresholds must be between 4 and 72 characters and must not increase from N0 to N4.</source>
+        <translation>Пороговые значения N0–N4 должны составлять от 4 до 72 символов и не должны возрастать от N0 к N4.</translation>
     </message>
 </context>
 <context>
@@ -2031,7 +2036,7 @@ Please try again later</source>
 <context>
     <name>PluginHardware</name>
     <message>
-        <location filename="plugins/hardware.py" line="420"/>
+        <location filename="plugins/hardware.py" line="434"/>
         <source>Hardware</source>
         <translation>Оборудование</translation>
     </message>
@@ -2078,7 +2083,7 @@ Please try again later</source>
 <context>
     <name>PluginReport</name>
     <message>
-        <location filename="plugins/report.py" line="157"/>
+        <location filename="plugins/report.py" line="174"/>
         <source>Report</source>
         <translation>Отчёт</translation>
     </message>
@@ -2086,7 +2091,7 @@ Please try again later</source>
 <context>
     <name>PluginSSHSettings</name>
     <message>
-        <location filename="plugins/ssh_settings.py" line="831"/>
+        <location filename="plugins/ssh_settings.py" line="835"/>
         <source>SSH settings</source>
         <translation>Настройка SSH</translation>
     </message>
@@ -2178,27 +2183,27 @@ Please try again later</source>
 <context>
     <name>ReportWidget</name>
     <message>
-        <location filename="plugins/report.py" line="25"/>
+        <location filename="plugins/report.py" line="26"/>
         <source>Create report</source>
         <translation>Создать отчёт</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="33"/>
+        <location filename="plugins/report.py" line="34"/>
         <source>Save report</source>
         <translation>Сохранить отчёт</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="66"/>
+        <location filename="plugins/report.py" line="68"/>
         <source>Report</source>
         <translation>Отчёт</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="66"/>
+        <location filename="plugins/report.py" line="68"/>
         <source>Report saved</source>
         <translation>Отчёт сохранен</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="19"/>
+        <location filename="plugins/report.py" line="20"/>
         <source>Include FSTEC recommendations in report</source>
         <translation>Включить рекомендации ФСТЭК в отчёт</translation>
     </message>
@@ -2216,12 +2221,12 @@ Please try again later</source>
         <translation>Применить</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="809"/>
+        <location filename="plugins/ssh_settings.py" line="813"/>
         <source>Done</source>
         <translation>Готово</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="818"/>
+        <location filename="plugins/ssh_settings.py" line="822"/>
         <source>Failed</source>
         <translation>Ошибка</translation>
     </message>
@@ -2241,17 +2246,17 @@ Please try again later</source>
         <translation>Количество проверок активности SSH</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="718"/>
+        <location filename="plugins/ssh_settings.py" line="722"/>
         <source>Invalid SSH port</source>
         <translation>Неверный порт SSH</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="727"/>
+        <location filename="plugins/ssh_settings.py" line="731"/>
         <source>Invalid SSH session timeout</source>
         <translation>Неверный таймаут SSH-сессии</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="736"/>
+        <location filename="plugins/ssh_settings.py" line="740"/>
         <source>Invalid SSH alive check count</source>
         <translation>Неверное количество проверок активности SSH</translation>
     </message>
@@ -2306,7 +2311,7 @@ Please try again later</source>
         <translation>Некорректный список пользователей SSH. Используйте пробелы</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="709"/>
+        <location filename="plugins/ssh_settings.py" line="711"/>
         <source>Invalid SSH groups list. Use spaces only</source>
         <translation>Некорректный список групп SSH. Используйте пробелы</translation>
     </message>
@@ -2401,7 +2406,7 @@ Please try again later</source>
         <translation>Пользователь SSH</translation>
     </message>
     <message>
-        <location filename="plugins/ssh_settings.py" line="811"/>
+        <location filename="plugins/ssh_settings.py" line="815"/>
         <source>Reset SSH settings</source>
         <translation>Сброс настроек SSH</translation>
     </message>
@@ -2544,12 +2549,12 @@ GRUB_CMDLINE_LINUX_DEFAULT=&apos; resume=/dev/disk/by-uuid/04cb5bdb-99ad-47da-95
 <context>
     <name>app</name>
     <message>
-        <location filename="mainwindow.py" line="553"/>
+        <location filename="mainwindow.py" line="572"/>
         <source>Run at session startup</source>
         <translation>Запустить в начале сеанса</translation>
     </message>
     <message>
-        <location filename="mainwindow.py" line="554"/>
+        <location filename="mainwindow.py" line="573"/>
         <source>List available modules and exit</source>
         <translation>Показать список доступных модулей</translation>
     </message>

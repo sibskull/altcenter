@@ -157,7 +157,7 @@ class ChangePassword(QWidget):
                 raise ValueError
             min_n1 = None if values[1].strip().lower() == "disabled" else int(values[1])
             max_length = int(options.get("max", "72"))
-            if min_n1 is None or not 6 <= min_n1 <= 72 or min_n1 > max_length:
+            if min_n1 is None or not 4 <= min_n1 <= 72 or min_n1 > max_length:
                 raise ValueError
             if not 8 <= max_length <= 1024:
                 raise ValueError
