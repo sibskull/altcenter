@@ -52,6 +52,12 @@ class ReportWidget(QWidget):
                 "auditd": self.getPluginReport("auditd_settings"),
             }
 
+            log_files = getattr(self.main_window, "_audit_log_files", None)
+            report["auditd"]["log_files"] = None if log_files is None else [
+                {"path": path, "owner": owner, "group": group, "permissions": permissions.zfill(3)}
+                for path, owner, group, permissions in (line.rsplit("\t", 3) for line in log_files)
+            ]
+
             if self.fstec_checkbox.isChecked():
                 report["fstec"] = self.getFstecReport()
         except Exception as e:
