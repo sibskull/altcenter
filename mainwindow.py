@@ -268,6 +268,8 @@ class MainWindow(QWidget, Ui_MainWindow):
         import os
         import shlex
 
+        self._audit_log_files = None
+
         proc = QProcess(self)
         loop = QEventLoop(self)
         ok = {'v': False}
@@ -310,6 +312,17 @@ class MainWindow(QWidget, Ui_MainWindow):
             "printf 'ALTCENTER_SYSTEM_SERIAL=%s\\n' \"$(dmidecode -s system-serial-number 2>/dev/null | head -n 1)\" && "
             "printf 'ALTCENTER_BOARD_SERIAL=%s\\n' \"$(dmidecode -s baseboard-serial-number 2>/dev/null | head -n 1)\" && "
 
+            "( (log_file=$(awk 'tolower($0) ~ /^[[:space:]]*log_file[[:space:]]*=/ {sub(/^[^=]*=[[:space:]]*/, \"\"); "
+            "sub(/[[:space:]]*(#.*)?$/, \"\"); path=$0} END {print path}' /etc/audit/auditd.conf) && "
+            "log_file=${log_file:-/var/log/audit/audit.log} && test \"${log_file#/}\" != \"$log_file\" && "
+            "for file in \"$log_file\" \"$log_file\".* /var/log/messages* /var/log/secure* /var/log/cron* /var/log/maillog* /var/log/syslog* /var/log/auth.log* /var/log/daemon.log* /var/log/kern.log* /var/log/user.log* /var/log/debug* /var/log/boot.log*; do [ -f \"$file\" ] && [ ! -L \"$file\" ] || continue; "
+            "stat -c 'ALTCENTER_AUDIT_LOG=%n\t%U\t%G\t%a' -- \"$file\" || exit 1; done && "
+            "for dir in /var/log/journal /run/log/journal; do [ -d \"$dir\" ] || continue; "
+            "find \"$dir\" -type f \\( -name '*.journal' -o -name '*.journal~' \\) "
+            "-exec stat -c 'ALTCENTER_AUDIT_LOG=%n\t%U\t%G\t%a' -- {} + || exit 1; done && "
+            "for dir in /var/log/syslog /var/log/rsyslog; do [ -d \"$dir\" ] || continue; "
+            "find \"$dir\" -type f -exec stat -c 'ALTCENTER_AUDIT_LOG=%n\t%U\t%G\t%a' -- {} + || exit 1; done && "
+            "printf 'ALTCENTER_AUDIT_LOG_FILES=OK\\n') || :) && "
             "/usr/bin/python3 " + shlex.quote(fstec_script)
         )
 
@@ -318,11 +331,16 @@ class MainWindow(QWidget, Ui_MainWindow):
         loop.exec()
         self._hardware_serials = {}
         if ok['v']:
-            for line in proc.readAllStandardOutput().data().decode('utf-8', errors='replace').splitlines():
+            output = proc.readAllStandardOutput().data().decode('utf-8', errors='replace').splitlines()
+            self._audit_log_files = [] if 'ALTCENTER_AUDIT_LOG_FILES=OK' in output else None
+
+            for line in output:
                 if line.startswith('ALTCENTER_SYSTEM_SERIAL='):
                     self._hardware_serials['system'] = line.partition('=')[2].strip()
                 elif line.startswith('ALTCENTER_BOARD_SERIAL='):
                     self._hardware_serials['board'] = line.partition('=')[2].strip()
+                elif line.startswith('ALTCENTER_AUDIT_LOG=') and self._audit_log_files is not None:
+                    self._audit_log_files.append(line.partition('=')[2])
         proc.deleteLater()
         return ok['v']
 
