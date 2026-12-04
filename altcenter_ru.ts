@@ -1596,7 +1596,7 @@ Please try again later</source>
 <context>
     <name>PasswordPlugin</name>
     <message>
-        <location filename="plugins/password_policy.py" line="1539"/>
+        <location filename="plugins/password_policy.py" line="1549"/>
         <source>Password parameters</source>
         <translation>Параметры паролей</translation>
     </message>
@@ -1609,7 +1609,7 @@ Please try again later</source>
         <translation type="obsolete">Установить/включить pam_pwquality</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="874"/>
+        <location filename="plugins/password_policy.py" line="876"/>
         <source>Active group: Not selected</source>
         <translation>Активная группа: не выбрана</translation>
     </message>
@@ -1679,7 +1679,7 @@ Please try again later</source>
         <translation>Запретить повторное использование последних N паролей</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1386"/>
+        <location filename="plugins/password_policy.py" line="1397"/>
         <source>Apply</source>
         <translation>Применить</translation>
     </message>
@@ -1689,37 +1689,37 @@ Please try again later</source>
         <translation>Сбросить</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="879"/>
+        <location filename="plugins/password_policy.py" line="881"/>
         <source>All groups</source>
         <translation>Все группы</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="706"/>
+        <location filename="plugins/password_policy.py" line="704"/>
         <source>The existing PAM configuration is not supported for safe modification.</source>
         <translation>Текущая конфигурация PAM не поддерживает безопасное изменение.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="719"/>
+        <location filename="plugins/password_policy.py" line="717"/>
         <source>The passwdqc configuration has an unsupported format.</source>
         <translation>Конфигурация passwdqc имеет неподдерживаемый формат.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="721"/>
+        <location filename="plugins/password_policy.py" line="719"/>
         <source>The active PAM password configuration was not recognized. No system files will be changed.</source>
         <translation>Не удалось распознать действующую конфигурацию паролей PAM. Системные файлы не будут изменены.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="727"/>
+        <location filename="plugins/password_policy.py" line="729"/>
         <source>Active PAM files could not be safely verified.</source>
         <translation>Не удалось безопасно проверить действующие файлы PAM.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="879"/>
+        <location filename="plugins/password_policy.py" line="881"/>
         <source>Active group: </source>
         <translation>Активная группа: </translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="920"/>
+        <location filename="plugins/password_policy.py" line="933"/>
         <source>Active module: pam_pwquality (ALT Protection profile)</source>
         <translation>Активный модуль: pam_pwquality (профиль ALT Protection)</translation>
     </message>
@@ -1729,117 +1729,117 @@ Please try again later</source>
         <translation type="obsolete">Активный модуль: pam_passwdqc (только минимальная длина)</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="924"/>
+        <location filename="plugins/password_policy.py" line="937"/>
         <source>Active module: unknown</source>
         <translation>Активный модуль: неизвестен</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="929"/>
+        <location filename="plugins/password_policy.py" line="942"/>
         <source>Separate group policies require an active pam_pwquality profile.</source>
         <translation>Для настройки отдельных групп требуется активный профиль pam_pwquality.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="931"/>
+        <location filename="plugins/password_policy.py" line="944"/>
         <source>pam_passwdqc currently uses enforce=none. Password strength may not be enforced.</source>
         <translation>Сейчас pam_passwdqc использует enforce=none. Требования к сложности пароля могут не применяться.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="933"/>
+        <location filename="plugins/password_policy.py" line="946"/>
         <source>When users belong to several groups, the first matching group in alphabetical order takes precedence.</source>
         <translation>Если пользователь состоит в нескольких группах, действует политика первой подходящей группы в алфавитном порядке.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="975"/>
+        <location filename="plugins/password_policy.py" line="988"/>
         <source>Invalid minimum password length.</source>
         <translation>Некорректная минимальная длина пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="978"/>
+        <location filename="plugins/password_policy.py" line="991"/>
         <source>Minimum changed characters exceeds minimum length.</source>
         <translation>Минимальное количество изменённых символов превышает минимальную длину пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="980"/>
+        <location filename="plugins/password_policy.py" line="993"/>
         <source>Sum of required character classes exceeds minimum length.</source>
         <translation>Сумма обязательных символов разных категорий превышает минимальную длину пароля.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1380"/>
+        <location filename="plugins/password_policy.py" line="1391"/>
         <source>Error</source>
         <translation>Ошибка</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1295"/>
+        <location filename="plugins/password_policy.py" line="1306"/>
         <source>Could not verify system groups.</source>
         <translation>Не удалось проверить системные группы.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1301"/>
+        <location filename="plugins/password_policy.py" line="1312"/>
         <source>Invalid group name or missing system group.</source>
         <translation>Некорректное имя группы или группа отсутствует в системе.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1305"/>
+        <location filename="plugins/password_policy.py" line="1316"/>
         <source>Too many group policies.</source>
         <translation>Слишком много групповых политик.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1308"/>
+        <location filename="plugins/password_policy.py" line="1319"/>
         <source>Required PAM module pam_succeed_if.so is missing.</source>
         <translation>Отсутствует необходимый модуль PAM pam_succeed_if.so.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1321"/>
+        <location filename="plugins/password_policy.py" line="1332"/>
         <source>Parameter validation</source>
         <translation>Проверка параметров</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1380"/>
+        <location filename="plugins/password_policy.py" line="1391"/>
         <source>Failed to prepare safe changes.</source>
         <translation>Не удалось подготовить безопасные изменения.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1360"/>
+        <location filename="plugins/password_policy.py" line="1371"/>
         <source>The prepared PAM profile did not pass validation.</source>
         <translation>Подготовленный профиль PAM не прошёл проверку.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1364"/>
+        <location filename="plugins/password_policy.py" line="1375"/>
         <source>The prepared PAM profile did not match the requested settings.</source>
         <translation>Подготовленный профиль PAM не соответствует заданным настройкам.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1367"/>
+        <location filename="plugins/password_policy.py" line="1378"/>
         <source>Group routing validation failed.</source>
         <translation>Не удалось проверить применение политик по группам.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1383"/>
+        <location filename="plugins/password_policy.py" line="1394"/>
         <source>Apply password policy changes? A backup of the configuration will be created.</source>
         <translation>Применить изменения парольной политики? Будет создана резервная копия конфигурации.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1385"/>
+        <location filename="plugins/password_policy.py" line="1396"/>
         <source>For users in several groups, the first matching group in alphabetical order takes precedence.</source>
         <translation>Для пользователей, состоящих в нескольких группах, приоритет имеет первая подходящая группа в алфавитном порядке.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1394"/>
+        <location filename="plugins/password_policy.py" line="1405"/>
         <source>Applying settings...</source>
         <translation>Применение настроек...</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1457"/>
+        <location filename="plugins/password_policy.py" line="1468"/>
         <source>Failed to start the privileged process.</source>
         <translation>Не удалось запустить процесс с повышенными привилегиями.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1505"/>
+        <location filename="plugins/password_policy.py" line="1516"/>
         <source>Settings applied.</source>
         <translation>Настройки применены.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1508"/>
+        <location filename="plugins/password_policy.py" line="1519"/>
         <source>Failed to apply settings. No changes were confirmed.</source>
         <translation>Не удалось применить настройки. Успешное изменение конфигурации не подтверждено.</translation>
     </message>
@@ -1849,22 +1849,22 @@ Please try again later</source>
         <translation type="obsolete">pam_pwquality</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1466"/>
+        <location filename="plugins/password_policy.py" line="1477"/>
         <source>Active PAM chain changed externally</source>
         <translation>Цепочка PAM была изменена извне</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1468"/>
+        <location filename="plugins/password_policy.py" line="1479"/>
         <source>Configuration changed externally</source>
         <translation>Конфигурация была изменена извне</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1470"/>
+        <location filename="plugins/password_policy.py" line="1481"/>
         <source>Rollback failed. Backup: {backup}</source>
         <translation>Не удалось откатить изменения. Резервная копия: {backup}</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="1491"/>
+        <location filename="plugins/password_policy.py" line="1502"/>
         <source>Backup: {backup} (up to 5 dated copies per file in {directory})</source>
         <translation>Резервная копия: {backup} (до 5 копий с датой для каждого файла в {directory})</translation>
     </message>
@@ -1904,7 +1904,7 @@ Please try again later</source>
         <translation>Режим применения политики</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="922"/>
+        <location filename="plugins/password_policy.py" line="935"/>
         <source>Active module: pam_passwdqc</source>
         <translation>Активный модуль: pam_passwdqc</translation>
     </message>
@@ -1914,12 +1914,12 @@ Please try again later</source>
         <translation type="obsolete">Пороговые значения N0–N4 должны составлять от 6 до 72 символов и не должны возрастать от N0 к N4.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="962"/>
+        <location filename="plugins/password_policy.py" line="975"/>
         <source>Maximum password length must be between 8 and 1024.</source>
         <translation>Максимальная длина пароля должна быть от 8 до 1024 символов.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="972"/>
+        <location filename="plugins/password_policy.py" line="985"/>
         <source>Invalid password enforcement mode.</source>
         <translation>Недопустимый режим применения политики паролей.</translation>
     </message>
@@ -1974,17 +1974,17 @@ Please try again later</source>
         <translation>Количество попыток ввода пароля</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="966"/>
+        <location filename="plugins/password_policy.py" line="979"/>
         <source>Passphrase word count must be between 0 and 1024.</source>
         <translation>Количество слов в парольной фразе должно быть от 0 до 1024.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="968"/>
+        <location filename="plugins/password_policy.py" line="981"/>
         <source>Personal information match threshold must be between 0 and 1024 characters.</source>
         <translation>Порог совпадения с данными учётной записи должен быть от 0 до 1024 символов.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="970"/>
+        <location filename="plugins/password_policy.py" line="983"/>
         <source>Password input attempts must be between 1 and 10.</source>
         <translation>Количество попыток ввода пароля должно быть от 1 до 10.</translation>
     </message>
@@ -1994,14 +1994,19 @@ Please try again later</source>
         <translation>Порог совпадения с данными учётной записи</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="964"/>
+        <location filename="plugins/password_policy.py" line="977"/>
         <source>Maximum password length cannot be less than the N0-N4 thresholds.</source>
         <translation>Максимальная длина пароля не может быть меньше пороговых значений N0–N4.</translation>
     </message>
     <message>
-        <location filename="plugins/password_policy.py" line="960"/>
+        <location filename="plugins/password_policy.py" line="973"/>
         <source>N0-N4 thresholds must be between 4 and 72 characters and must not increase from N0 to N4.</source>
         <translation>Пороговые значения N0–N4 должны составлять от 4 до 72 символов и не должны возрастать от N0 к N4.</translation>
+    </message>
+    <message>
+        <location filename="plugins/password_policy.py" line="924"/>
+        <source>Enabled by the global pwquality configuration. See /etc/security/pwquality.conf and the files in /etc/security/pwquality.conf.d.</source>
+        <translation>Включено в глобальной конфигурации pwquality. См. файл /etc/security/pwquality.conf и файлы в каталоге /etc/security/pwquality.conf.d.</translation>
     </message>
 </context>
 <context>
@@ -2083,7 +2088,7 @@ Please try again later</source>
 <context>
     <name>PluginReport</name>
     <message>
-        <location filename="plugins/report.py" line="174"/>
+        <location filename="plugins/report.py" line="180"/>
         <source>Report</source>
         <translation>Отчёт</translation>
     </message>
@@ -2193,12 +2198,12 @@ Please try again later</source>
         <translation>Сохранить отчёт</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="68"/>
+        <location filename="plugins/report.py" line="74"/>
         <source>Report</source>
         <translation>Отчёт</translation>
     </message>
     <message>
-        <location filename="plugins/report.py" line="68"/>
+        <location filename="plugins/report.py" line="74"/>
         <source>Report saved</source>
         <translation>Отчёт сохранен</translation>
     </message>
@@ -2549,12 +2554,12 @@ GRUB_CMDLINE_LINUX_DEFAULT=&apos; resume=/dev/disk/by-uuid/04cb5bdb-99ad-47da-95
 <context>
     <name>app</name>
     <message>
-        <location filename="mainwindow.py" line="572"/>
+        <location filename="mainwindow.py" line="590"/>
         <source>Run at session startup</source>
         <translation>Запустить в начале сеанса</translation>
     </message>
     <message>
-        <location filename="mainwindow.py" line="573"/>
+        <location filename="mainwindow.py" line="591"/>
         <source>List available modules and exit</source>
         <translation>Показать список доступных модулей</translation>
     </message>

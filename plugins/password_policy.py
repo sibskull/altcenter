@@ -394,23 +394,21 @@ class PasswordWidget(QWidget):
             for line in text.splitlines():
                 value = line.split("#", 1)[0].strip()
                 match = re.fullmatch(r"([A-Za-z_]+)\s*=\s*(\S+)", value)
-                if match:
-                    values[match.group(1).lower()] = match.group(2)
-                elif value == "enforce_for_root":
+                if value.partition("=")[0].strip().lower() == "enforce_for_root":
                     values["enforce_for_root"] = "1"
+                elif match:
+                    values[match.group(1).lower()] = match.group(2)
         return values
 
     def _decode_pwquality(self, quality, history):
         options = self._get_pwquality_config()
+        options.pop("enforce_for_root", None)
         for token in quality.split()[3:]:
             if "=" in token:
                 name, value = token.split("=", 1)
                 options[name.lower()] = value
-            elif token == "enforce_for_root":
+            elif token.lower() == "enforce_for_root":
                 options["enforce_for_root"] = "1"
-        for token in quality.split()[3:]:
-            if token == "enforce_for_root=0":
-                options["enforce_for_root"] = "0"
 
         history_parts = history.split()[3:]
         history_options = {}
@@ -443,7 +441,7 @@ class PasswordWidget(QWidget):
             "usercheck": number("usercheck", 1) != 0,
             "gecoscheck": number("gecoscheck", 0) != 0,
             "dictcheck": number("dictcheck", 1) != 0,
-            "root_enforce": str(options.get("enforce_for_root", "0")).lower() not in ("0", "false", "no"),
+            "root_enforce": "enforce_for_root" in options,
             "history_root": "enforce_for_root" in history_parts or "enforce_for_root=1" in history_parts
         }
 
@@ -720,6 +718,10 @@ class PasswordWidget(QWidget):
         else:
             self._read_error = self.tr("The active PAM password configuration was not recognized. No system files will be changed.")
 
+        self._pwquality_root_enforced = (
+            self._module_kind == "pwquality" and "enforce_for_root" in self._get_pwquality_config()
+        )
+
         if self._can_write:
             dependencies = self._capture_dependencies()
             if dependencies is None:
@@ -805,7 +807,7 @@ class PasswordWidget(QWidget):
         self.chk_user.setChecked(state["usercheck"])
         self.chk_gecos.setChecked(state["gecoscheck"])
         self.chk_dict.setChecked(state["dictcheck"])
-        self.chk_root.setChecked(state["root_enforce"])
+        self.chk_root.setChecked(state["root_enforce"] or self._pwquality_root_enforced)
         self.chk_history_root.setChecked(state["history_root"])
         self._loading = old
 
@@ -891,10 +893,15 @@ class PasswordWidget(QWidget):
     def _on_form_changed(self, *args):
         if self._loading:
             return
-        state = self._state_from_form()
-        for key in self._selected_groups():
-            self._drafts[key] = dict(state)
+        self._store_group_drafts(self._state_from_form())
         self._update_apply_button()
+
+    def _store_group_drafts(self, state):
+        for key in self._selected_groups():
+            draft = dict(state)
+            if self._pwquality_root_enforced:
+                draft["root_enforce"] = self._drafts.get(key, self._drafts["*ALL*"])["root_enforce"]
+            self._drafts[key] = draft
 
     def _update_controls_enabled(self):
         selected = bool(self._selected_groups())
@@ -911,8 +918,14 @@ class PasswordWidget(QWidget):
             widget.setEnabled(editable and passwdqc and is_global)
         for widget in (self.sp_difok, self.sp_l, self.sp_u, self.sp_d, self.sp_o,
                        self.sp_retry, self.sp_remember, self.chk_user, self.chk_gecos,
-                       self.chk_dict, self.chk_root, self.chk_history_root):
+                       self.chk_dict, self.chk_history_root):
             widget.setEnabled(editable and pwquality)
+        self.chk_root.setEnabled(editable and pwquality and not self._pwquality_root_enforced)
+        self.chk_root.setToolTip(
+            self.tr("Enabled by the global pwquality configuration. "
+                    "See /etc/security/pwquality.conf and the files in /etc/security/pwquality.conf.d.")
+            if self._pwquality_root_enforced else ""
+        )
 
         self.btn_reset.setEnabled(editable and (pwquality or is_global))
 
@@ -984,7 +997,7 @@ class PasswordWidget(QWidget):
         options = ("retry", "minlen", "difok", "lcredit", "ucredit", "dcredit",
                    "ocredit", "usercheck", "gecoscheck", "dictcheck", "enforce_for_root")
         tokens = template.strip().split()
-        saved = [token for token in tokens[3:] if token.split("=", 1)[0] not in options]
+        saved = [token for token in tokens[3:] if token.split("=", 1)[0].lower() not in options]
         added = [
             f"retry={state['retry']}",
             f"minlen={state['minlen']}",
@@ -999,8 +1012,6 @@ class PasswordWidget(QWidget):
         ]
         if state["root_enforce"]:
             added.append("enforce_for_root")
-        elif "enforce_for_root=0" in tokens[3:]:
-            added.append("enforce_for_root=0")
         return "password   requisite                     pam_pwquality.so " + " ".join(saved + added)
 
     def _history_line(self, template, state):
@@ -1523,8 +1534,7 @@ class PasswordWidget(QWidget):
             self._apply_passwdqc_to_form(defaults)
         else:
             self._apply_state_to_form(defaults)
-        for key in self._selected_groups():
-            self._drafts[key] = dict(defaults)
+        self._store_group_drafts(defaults)
         self._update_apply_button()
 
 
