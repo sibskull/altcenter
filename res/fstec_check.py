@@ -152,8 +152,9 @@ def compare_config():
         return rows
 
     for key, ref_val in kernel_dict.items():
-        ret = subprocess.run(['grep', '-w', key, config_path],
-                             stdout=subprocess.PIPE).stdout.decode('utf-8').split()
+        disabled = f"# {key} is not set"
+        ret = subprocess.run(['grep', '-E', f'^({key}=|{disabled}$)', config_path],
+                             stdout=subprocess.PIPE).stdout.decode('utf-8').splitlines()
         if not ret:
             rows.append([
                 key,
@@ -164,12 +165,15 @@ def compare_config():
             ])
             continue
         elif len(ret) == 1:
-            split_ret = ret[0].split('=')
-            cur_result = "OK" if split_ret[1] == ref_val[0] else "FAIL"
+            if ret[0] == disabled:
+                cur_val = "n"
+            else:
+                cur_val = ret[0].split('=', 1)[1]
+            cur_result = "OK" if cur_val == ref_val[0] else "FAIL"
 
             rows.append([
                 key,
-                split_ret[1],
+                cur_val,
                 ref_val[0],
                 cur_result,
                 ref_val[1] if ref_val[1] else ''
