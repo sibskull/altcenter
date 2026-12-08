@@ -3,9 +3,23 @@
 import plugins
 import os
 import json
+import re
+from datetime import datetime
 from PyQt6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QStackedWidget, QListWidget, QListWidgetItem, QTextEdit, QSplitter, QLabel, QPushButton, QLineEdit, QComboBox, QToolButton, QCheckBox, QFileDialog
 from PyQt6.QtGui import QStandardItem, QStandardItemModel, QFont, QTextCursor, QTextCharFormat, QColor, QPalette, QPainter
 from PyQt6.QtCore import Qt, QProcess, QProcessEnvironment, QLocale, QPoint, QTimer
+
+
+AUDIT_TIMESTAMP = re.compile(r"\bmsg=audit\(([0-9]+)(?:\.[0-9]+)?:[0-9]+\)")
+
+
+def timestamp_prefix(timestamp, units_per_second=1):
+    try:
+        seconds = int(timestamp) // units_per_second
+        return datetime.fromtimestamp(seconds).isoformat(" ", timespec="seconds") + " "
+    except (TypeError, ValueError, OverflowError, OSError):
+        return ""
+
 
 class LoadingSpinner(QWidget):
     def __init__(self, parent=None):
@@ -442,7 +456,12 @@ class JournalsWidget(QWidget):
                 if end > total:
                     end = total
 
-                view = "".join(lines[start:end])
+                entries = []
+                for line in lines[start:end]:
+                    match = AUDIT_TIMESTAMP.search(line)
+                    prefix = timestamp_prefix(match.group(1)) if match else ""
+                    entries.append(prefix + line)
+                view = "".join(entries)
 
             self.text.setPlainText(view)
 
@@ -765,7 +784,8 @@ class JournalsWidget(QWidget):
         for record in records:
             fmt = QTextCharFormat()
             fmt.setForeground(self.priority_color(record.get("priority", 6)))
-            cursor.insertText(record.get("text", ""), fmt)
+            prefix = timestamp_prefix(record.get("realtime_timestamp"), units_per_second=1_000_000)
+            cursor.insertText(prefix + record.get("text", ""), fmt)
             cursor.insertText("\n", fmt)
 
         if err:
@@ -876,6 +896,7 @@ class JournalsWidget(QWidget):
             records_all.append({
                 "text": prefix + message,
                 "priority": record.get("PRIORITY", 6),
+                "realtime_timestamp": record.get("__REALTIME_TIMESTAMP"),
             })
 
         if len(records_all) > self.current_fetch_lines:
