@@ -374,10 +374,6 @@ class JournalsWidget(QWidget):
                 self.lbl_systemmaxuse_status.setText(self.tr("Enter a numeric value"))
                 return
 
-        if maxuse_mb == None and keepfree_mb == None and maxfilesize_mb == None:
-            self.lbl_systemmaxuse_status.setText("")
-            return
-
         self.lbl_systemmaxuse_status.setText("")
         self.btn_systemmaxuse.setEnabled(False)
 
