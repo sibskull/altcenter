@@ -35,7 +35,14 @@ class ComponentsWindow(QWidget):
         self.component_map = {}
         self.package_installed_map = {}
 
-        self.update_timer = QTimer()
+        self.proc_package_check = QProcess(self)
+        self.proc_package_check.finished.connect(self.on_package_check_finished)
+        self.proc_package_check.errorOccurred.connect(self.on_package_check_error)
+        self.package_check_timeout = QTimer(self)
+        self.package_check_timeout.setSingleShot(True)
+        self.package_check_timeout.setInterval(3000)
+        self.package_check_timeout.timeout.connect(self.proc_package_check.kill)
+        self.update_timer = QTimer(self)
         self.update_timer.setInterval(60000)  # 60 сек
         self.update_timer.timeout.connect(self.update_checkboxes)
 
@@ -141,6 +148,7 @@ class ComponentsWindow(QWidget):
 
     def populate_list(self):
         self.updating_checkboxes = True
+        self.package_installed_map.clear()
         self.list_widget.clear()
         for comp in self.components_info:
             item = QListWidgetItem(comp.display_name)
@@ -149,6 +157,7 @@ class ComponentsWindow(QWidget):
             item.setCheckState(Qt.CheckState.Unchecked)
             self.list_widget.addItem(item)
         self.updating_checkboxes = False
+        self.save_checkboxes(save=True)
         self.update_checkboxes()
 
     def save_checkboxes(self, item=None, save=False):
@@ -193,6 +202,9 @@ class ComponentsWindow(QWidget):
 
 
     def start_installation(self):
+        if self.updating_checkboxes:
+            return
+
         #if hasattr(self.main_window, "block_close"):
         #    self.main_window.block_close = True
 
@@ -389,36 +401,61 @@ class ComponentsWindow(QWidget):
 
 
     def update_checkboxes(self):
-        if self.btn_install != None and self.btn_install.isEnabled():
+        if self.updating_checkboxes or self.btn_install.isEnabled():
+            return
+        if self.proc_install is not None and self.proc_install.state() != QProcess.ProcessState.NotRunning:
             return
 
-        self.package_installed_map = {}
         self.updating_checkboxes = True
+        self.package_check_rows = iter(range(self.list_widget.count()))
+        self.check_next_component()
 
-        for i in range(self.list_widget.count()):
-            item = self.list_widget.item(i)
-            comp_name = item.data(Qt.ItemDataRole.UserRole)
-            comp = self.component_map.get(comp_name)
+    def check_next_component(self):
+        for row in self.package_check_rows:
+            item = self.list_widget.item(row)
+            comp = self.component_map.get(item.data(Qt.ItemDataRole.UserRole))
             if not comp or not comp.packages:
                 continue
 
-            process = QProcess()
-            process.start("rpm", ["-q", "--whatprovides"] + comp.packages)
-            process.waitForFinished(3000)
+            self.package_check_item = item
+            self.package_check_timeout.start()
+            self.proc_package_check.start("rpm", ["-q", "--whatprovides"] + comp.packages)
+            return
 
-            missing = process.readAllStandardError().data().decode(errors="replace")
-            all_installed = (process.exitCode() == 0)
+        self.finish_package_checks()
+
+    def on_package_check_finished(self, exit_code, exit_status):
+        self.package_check_timeout.stop()
+        missing = self.proc_package_check.readAllStandardError().data().decode(errors="replace")
+        if exit_status == QProcess.ExitStatus.NormalExit:
+            item = self.package_check_item
+            comp_name = item.data(Qt.ItemDataRole.UserRole)
+            comp = self.component_map[comp_name]
+            all_installed = (exit_code == 0)
 
             for pkg in comp.packages:
                 self.package_installed_map[pkg] = (pkg not in missing)
 
             new_state = Qt.CheckState.Checked if all_installed else Qt.CheckState.Unchecked
             comp._installed = all_installed
-            if item.checkState() != new_state:
+            if item.checkState() == self.checkbox_state[comp_name]:
                 item.setCheckState(new_state)
+            self.checkbox_state[comp_name] = new_state
 
+            if item == self.list_widget.currentItem():
+                self.show_item_info(item)
+
+        self.check_next_component()
+
+    def on_package_check_error(self, error):
+        if error == QProcess.ProcessError.FailedToStart:
+            self.package_check_timeout.stop()
+            self.append_to_console(self.proc_package_check.errorString() + "\n", is_error=True)
+            self.finish_package_checks()
+
+    def finish_package_checks(self):
         self.updating_checkboxes = False
-        self.save_checkboxes(save=True)
+        self.save_checkboxes()
 
 
     def show_item_info(self, item):
