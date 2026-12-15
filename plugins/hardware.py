@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import plugins
+from PyQt6 import sip
 from PyQt6.QtWidgets import (QWidget, QVBoxLayout, QPushButton,
                             QScrollArea, QTextBrowser, QStackedWidget,
                             QMessageBox, QApplication, QLabel, QHBoxLayout)
@@ -267,8 +268,9 @@ class BrowserThread(QThread):
 
 
 class HardwareWindow(QWidget):
-    def __init__(self, palette = None):
+    def __init__(self, palette = None, main_window = None):
         super().__init__()
+        self.main_window = main_window if main_window is not None else self
 
         if palette != None:
             self.setPalette(palette)
@@ -311,12 +313,6 @@ class HardwareWindow(QWidget):
 
         # Основной текст
         self.text_browser = QTextBrowser()
-        self.proc_inxi = QProcess(self)
-        self.proc_inxi.finished.connect(self.on_proc_inxi_finished)
-        self.proc_inxi.readyReadStandardOutput.connect(self.on_inxi_stdout_ready)
-        self.proc_inxi.readyReadStandardError.connect(self.on_inxi_stderr_ready)
-        self.get_system_info()
-
         self.gsi = GetSystemInfo()
 
         scroll = QScrollArea()
@@ -328,28 +324,26 @@ class HardwareWindow(QWidget):
         # self.setMinimumSize(600,800)
 
         self.browser_thread = None
+        self.get_system_info()
 
-
-    def on_inxi_stdout_ready(self):
-        output = self.proc_inxi.readAllStandardOutput().data().decode()
-        self.inxi_result.append(output)
-
-
-    def on_inxi_stderr_ready(self):
-        error = self.proc_inxi.readAllStandardError().data().decode()
-        self.inxi_result.append(error)
+    def on_proc_inxi_error(self, error):
+        if error == QProcess.ProcessError.FailedToStart:
+            self.on_proc_inxi_finished(1, QProcess.ExitStatus.CrashExit)
 
 
     def on_proc_inxi_finished(self, exit_code, exit_status):
-        if exit_code != 0:
+        proc = self.proc_inxi
+        if sip.isdeleted(proc):
+            return
+        # Keep the output available when expert mode recreates the widget.
+        info = bytes(proc.peek(proc.bytesAvailable())).decode(errors="replace")
+        if exit_code != 0 or exit_status != QProcess.ExitStatus.NormalExit:
             s = self.tr('Error getting system information')
-            error = "<br />".join(self.inxi_result)
-            error = error.replace('\n', '<br />')
+            error = html.escape(info or proc.errorString()).replace('\n', '<br />')
             str_error = f"<font color='red'><p>{s}:<br /><br /> {error}</p></font>"
             self.text_browser.setHtml(str_error)
         else:
-            info = ''.join(self.inxi_result)
-            main_window = self.window()
+            main_window = self.main_window
             if getattr(main_window, '_expert_mode', False):
                 serials = getattr(main_window, '_hardware_serials', {})
                 lines = info.splitlines(keepends=True)
@@ -363,9 +357,23 @@ class HardwareWindow(QWidget):
             self.text_browser.setHtml(self.gsi.get_system_info(info))
 
 
-    def get_system_info(self) -> str:
-        self.inxi_result = []
-        self.proc_inxi.start("inxi", ["-F", "-c", "-y", "-1"])
+    def get_system_info(self):
+        proc = getattr(self.main_window, "_hardware_inxi_process", None)
+        if proc is None:
+            proc = QProcess(self.main_window)
+            proc.setProcessChannelMode(QProcess.ProcessChannelMode.MergedChannels)
+            self.main_window._hardware_inxi_process = proc
+
+        self.proc_inxi = proc
+        running = proc.state() != QProcess.ProcessState.NotRunning
+        if not running and proc.bytesAvailable() and proc.exitCode() == 0 and proc.exitStatus() == QProcess.ExitStatus.NormalExit:
+            self.on_proc_inxi_finished(0, QProcess.ExitStatus.NormalExit)
+            return
+
+        proc.finished.connect(self.on_proc_inxi_finished)
+        proc.errorOccurred.connect(self.on_proc_inxi_error)
+        if not running:
+            proc.start("inxi", ["-F", "-c", "-y", "-1"])
 
 
     def on_label_click(self, event):
@@ -438,8 +446,8 @@ class PluginHardware(plugins.Base, QWidget):
 
 
     def _do_start(self, idx: int):
-        main_palette = self.pane.window().palette()
-        main_widget = HardwareWindow(main_palette)
+        main_window = self.pane.window()
+        main_widget = HardwareWindow(main_window.palette(), main_window)
         self.pane.insertWidget(idx, main_widget)
 
 
